@@ -1,0 +1,46 @@
+// The blend bank: 36 real portmanteaus, each with its two ingredient words
+// and three decoy fusions. Every decoy is a plausible weld of the same two
+// ingredients — a wrong seam, a doubled half, a flipped order — so a round
+// is a judgement call about how words really fuse, never a random guess
+// among unrelated words. All blends are common English portmanteaus;
+// the list is original to this game (compiled here, not copied).
+export const BLENDS = [
+  { a: 'BREAKFAST', b: 'LUNCH', blend: 'BRUNCH', wrong: ['BREANCH', 'LUNCHFAST', 'BREAKLUNCH'] },
+  { a: 'SMOKE', b: 'FOG', blend: 'SMOG', wrong: ['SMOKEFOG', 'FOGSMOKE', 'SMOFOG'] },
+  { a: 'MOTOR', b: 'HOTEL', blend: 'MOTEL', wrong: ['MOHOTEL', 'MOTOROTEL', 'HOTOR'] },
+  { a: 'WEB', b: 'SEMINAR', blend: 'WEBINAR', wrong: ['WEBMINAR', 'SEMIWEB', 'WEBNAR'] },
+  { a: 'GLAMOROUS', b: 'CAMPING', blend: 'GLAMPING', wrong: ['GLAMCAMP', 'CAMPOROUS', 'GLAMPOROUS'] },
+  { a: 'FRIEND', b: 'ENEMY', blend: 'FRENEMY', wrong: ['FRIENEMY', 'ENEMIFRIEND', 'FRENEM'] },
+  { a: 'CHILL', b: 'RELAX', blend: 'CHILLAX', wrong: ['RELAXILL', 'CHILLRELAX', 'CHIRELAX'] },
+  { a: 'EMOTION', b: 'ICON', blend: 'EMOTICON', wrong: ['EMOCON', 'ICONEMO', 'EMOTIONICON'] },
+  { a: 'SPOON', b: 'FORK', blend: 'SPORK', wrong: ['SPOONFORK', 'FORKSPOON', 'SPOOF'] },
+  { a: 'STAY', b: 'VACATION', blend: 'STAYCATION', wrong: ['STAYVAC', 'VACASTAY', 'STAYTION'] },
+  { a: 'CAMERA', b: 'RECORDER', blend: 'CAMCORDER', wrong: ['CAMERACORDER', 'RECORDCAMERA', 'CAMRECORDER'] },
+  { a: 'CYBER', b: 'ORGANISM', blend: 'CYBORG', wrong: ['CYBERNISM', 'ORGANIBER', 'CYBORGANISM'] },
+  { a: 'FANTASTIC', b: 'FABULOUS', blend: 'FANTABULOUS', wrong: ['FANTAFABULOUS', 'FABULOTASTIC', 'FANTASTICFAB'] },
+  { a: 'INFORMATION', b: 'COMMERCIAL', blend: 'INFOMERCIAL', wrong: ['INFORMERCIAL', 'COMMERMATION', 'INFOMATION'] },
+  { a: 'MOCK', b: 'DOCUMENTARY', blend: 'MOCKUMENTARY', wrong: ['MOCKDOC', 'DOCUMOCK', 'MOCKMENTARY'] },
+  { a: 'NET', b: 'ETIQUETTE', blend: 'NETIQUETTE', wrong: ['NETTIQUETTE', 'ETIQUETNET', 'NETIQUET'] },
+  { a: 'BROTHER', b: 'ROMANCE', blend: 'BROMANCE', wrong: ['BROTHERMAN', 'ROMANBRO', 'BROMAN'] },
+  { a: 'EDUCATION', b: 'ENTERTAINMENT', blend: 'EDUTAINMENT', wrong: ['EDUTERTAIN', 'EDUCATAIN', 'ENTERTAINTION'] },
+  { a: 'SITUATION', b: 'COMEDY', blend: 'SITCOM', wrong: ['SITUCOMEDY', 'COMEDYSIT', 'SITUCOM'] },
+  { a: 'WORK', b: 'ALCOHOLIC', blend: 'WORKAHOLIC', wrong: ['WORKHOLIC', 'ALCOHOLWORK', 'WORKAHOL'] },
+  { a: 'PICTURE', b: 'ELEMENT', blend: 'PIXEL', wrong: ['PICTEMENT', 'ELEMENTURE', 'PIXELEMENT'] },
+  { a: 'MODULATOR', b: 'DEMODULATOR', blend: 'MODEM', wrong: ['MODUDEM', 'DEMOMOD', 'MODULODEM'] },
+  { a: 'GUESS', b: 'ESTIMATE', blend: 'GUESSTIMATE', wrong: ['GUESTIMATE', 'ESTIGUESS', 'GUESSIMATE'] },
+  { a: 'VIDEO', b: 'BLOG', blend: 'VLOG', wrong: ['VIDEOBLOG', 'BLOGVIDEO', 'VLOB'] },
+  { a: 'PHONE', b: 'TABLET', blend: 'PHABLET', wrong: ['PHONETABLET', 'TABLETPHONE', 'PHABT'] },
+  { a: 'FROZEN', b: 'YOGURT', blend: 'FROYO', wrong: ['FROZENYOGURT', 'YOGUFRO', 'FROYOGURT'] },
+  { a: 'BREATH', b: 'ANALYZER', blend: 'BREATHALYZER', wrong: ['BREATHANALY', 'ANALYZERBREATH', 'BREATHALIZER'] },
+  { a: 'TELEVISION', b: 'MARATHON', blend: 'TELETHON', wrong: ['TELEMARATHON', 'MARATELE', 'TELEVITHON'] },
+  { a: 'DOCUMENTARY', b: 'DRAMA', blend: 'DOCUDRAMA', wrong: ['DOCDRAMA', 'DRAMADOCU', 'DOCUMENTARAMA'] },
+  { a: 'COSTUME', b: 'PLAY', blend: 'COSPLAY', wrong: ['COSTUMEPLAY', 'PLAYCOSTUME', 'COSPL'] },
+  { a: 'FLEXIBLE', b: 'VEGETARIAN', blend: 'FLEXITARIAN', wrong: ['FLEXITARI', 'VEGETFLEX', 'FLEXITAR'] },
+  { a: 'PRE', b: 'SEQUEL', blend: 'PREQUEL', wrong: ['PRESEQUEL', 'SEQUELPRE', 'PREQU'] },
+  { a: 'SPAM', b: 'ROBOT', blend: 'SPAMBOT', wrong: ['SPAMROBOT', 'ROBOTSPAM', 'SPAMBO'] },
+  { a: 'BOMBAY', b: 'HOLLYWOOD', blend: 'BOLLYWOOD', wrong: ['BOMBAYWOOD', 'HOLLYBOMBAY', 'BOLLYHOLLY'] },
+  { a: 'ANIMATION', b: 'ELECTRONIC', blend: 'ANIMATRONIC', wrong: ['ANIMATRON', 'ELECTRONIMATION', 'ANIMAELECTRONIC'] },
+  { a: 'SCREEN', b: 'TEENAGER', blend: 'SCREENAGER', wrong: ['SCREENTEEN', 'TEENSCREEN', 'SCREENAG'] },
+  { a: 'FREE', b: 'PREMIUM', blend: 'FREEMIUM', wrong: ['FREEPREMIUM', 'PREMIUMFREE', 'FREEM'] },
+  { a: 'NET', b: 'CITIZEN', blend: 'NETIZEN', wrong: ['NETCITIZEN', 'CITIZENNET', 'NETIZ'] },
+];

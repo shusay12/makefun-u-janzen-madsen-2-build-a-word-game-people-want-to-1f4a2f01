@@ -1,0 +1,325 @@
+/* Blend Lab — a warm lab-bench look: cream paper, ink text, amber glassware
+   and one green for a good fuse. System fonts only; nothing leaves game/. */
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: #f4ead8;
+  color: #2b2118;
+  font-family: Georgia, 'Times New Roman', serif;
+  min-height: 100vh;
+}
+
+#app {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 18px 22px 12px;
+}
+
+.hidden { display: none !important; }
+
+/* ---- header ---- */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  border-bottom: 3px solid #2b2118;
+  padding-bottom: 10px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 44px;
+  letter-spacing: 4px;
+  line-height: 1;
+  font-family: 'Trebuchet MS', Verdana, sans-serif;
+}
+
+.tagline {
+  margin: 4px 0 0;
+  font-style: italic;
+  font-size: 15px;
+  color: #6b543a;
+}
+
+#hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  justify-content: flex-end;
+  font-family: 'Trebuchet MS', Verdana, sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  text-align: right;
+}
+
+#hud span { white-space: nowrap; }
+
+/* ---- shared ---- */
+
+main { padding: 20px 0 8px; }
+
+h2 {
+  font-family: 'Trebuchet MS', Verdana, sans-serif;
+  font-size: 30px;
+  margin: 4px 0 10px;
+  letter-spacing: 1px;
+}
+
+h3 {
+  font-family: 'Trebuchet MS', Verdana, sans-serif;
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin: 0 0 8px;
+}
+
+.keys {
+  text-align: center;
+  color: #6b543a;
+  font-size: 13px;
+  margin: 14px 0 0;
+}
+
+kbd {
+  background: #fff8ea;
+  border: 1px solid #2b2118;
+  border-bottom-width: 3px;
+  border-radius: 4px;
+  padding: 0 5px;
+  font-family: 'Trebuchet MS', Verdana, sans-serif;
+  font-size: 12px;
+}
+
+.big-btn {
+  display: block;
+  margin: 20px auto 0;
+  padding: 14px 42px;
+  font-family: 'Trebuchet MS', Verdana, sans-serif;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #fff8ea;
+  background: #b3541e;
+  border: 2px solid #2b2118;
+  border-bottom-width: 5px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.big-btn:hover { background: #c96628; }
+.big-btn:active { border-bottom-width: 2px; transform: translateY(3px); }
+
+/* ---- title screen ---- */
+
+.intro { font-size: 17px; line-height: 1.5; margin: 0 0 16px; }
+
+.rules, .twist {
+  background: #fff8ea;
+  border: 2px solid #2b2118;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+}
+
+.rules ul { margin: 0; padding-left: 20px; line-height: 1.65; font-size: 15px; }
+
+.twist { background: #e8f3d8; border-color: #4c7a2e; }
+.twist p { margin: 0; line-height: 1.55; font-size: 15px; }
+
+.best-line { text-align: center; font-style: italic; color: #6b543a; margin: 12px 0 0; }
+
+/* ---- play screen ---- */
+
+#timer {
+  position: relative;
+  height: 26px;
+  background: #e0d3b8;
+  border: 2px solid #2b2118;
+  border-radius: 13px;
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+
+#timer-fill {
+  height: 100%;
+  width: 100%;
+  background: #4c7a2e;
+  transition: width 0.2s linear;
+}
+
+#timer-fill.low { background: #c0392b; }
+
+#timer-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Trebuchet MS', Verdana, sans-serif;
+  font-weight: bold;
+  font-size: 14px;
+  color: #2b2118;
+}
+
+#ingredients {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.word-tile {
+  background: #fff8ea;
+  border: 3px solid #2b2118;
+  border-radius: 10px;
+  padding: 16px 20px;
+  font-family: 'Trebuchet MS', Verdana, sans-serif;
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  min-width: 170px;
+  text-align: center;
+}
+
+.word-tile.mystery {
+  background: #b3541e;
+  color: #fff8ea;
+  min-width: 84px;
+}
+
+.join { font-size: 34px; font-weight: bold; color: #b3541e; }
+
+#prompt {
+  text-align: center;
+  font-family: 'Trebuchet MS', Verdana, sans-serif;
+  font-size: 18px;
+  font-weight: bold;
+  margin: 0 0 12px;
+}
+
+#options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+#options button {
+  padding: 16px 10px;
+  font-family: 'Trebuchet MS', Verdana, sans-serif;
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #2b2118;
+  background: #fff8ea;
+  border: 2px solid #2b2118;
+  border-bottom-width: 5px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+#options button:hover:not(:disabled) { background: #ffe9b8; }
+#options button:active:not(:disabled) { border-bottom-width: 2px; transform: translateY(3px); }
+#options button:disabled { cursor: default; }
+
+#options button.right {
+  background: #4c7a2e;
+  color: #fff8ea;
+  border-color: #2e4d1a;
+}
+
+#options button.wrong {
+  background: #c0392b;
+  color: #fff8ea;
+  border-color: #7a241a;
+  text-decoration: line-through;
+}
+
+#options button.picked { outline: 3px dashed #2b2118; outline-offset: 3px; }
+
+.fused-line {
+  text-align: center;
+  font-family: 'Trebuchet MS', Verdana, sans-serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: #6b543a;
+  margin: 14px 0 0;
+  min-height: 18px;
+}
+
+/* ---- feedback banner ---- */
+
+.feedback {
+  margin-top: 16px;
+  border-radius: 10px;
+  border: 2px solid #2b2118;
+  padding: 12px 16px;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.feedback strong {
+  display: block;
+  font-family: 'Trebuchet MS', Verdana, sans-serif;
+  font-size: 20px;
+  letter-spacing: 1px;
+  margin-bottom: 2px;
+}
+
+.feedback.good { background: #d9ecc4; border-color: #4c7a2e; }
+.feedback.bad { background: #f6d2cc; border-color: #c0392b; }
+.feedback.late { background: #fbeec3; border-color: #b3541e; }
+
+/* ---- end screen ---- */
+
+#screen-over { text-align: center; }
+
+#over-title { font-size: 38px; margin-top: 14px; }
+
+.newbest {
+  display: inline-block;
+  background: #ffd94d;
+  border: 2px solid #2b2118;
+  border-radius: 20px;
+  padding: 4px 16px;
+  font-family: 'Trebuchet MS', Verdana, sans-serif;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin: 0 0 10px;
+}
+
+#over-sub { font-size: 17px; font-style: italic; margin: 0 0 10px; }
+
+#over-score {
+  font-family: 'Trebuchet MS', Verdana, sans-serif;
+  font-size: 64px;
+  font-weight: bold;
+  line-height: 1;
+  color: #b3541e;
+}
+
+.score-label {
+  font-family: 'Trebuchet MS', Verdana, sans-serif;
+  letter-spacing: 3px;
+  font-size: 13px;
+  margin: 4px 0 12px;
+}
+
+#over-stats { font-size: 15px; color: #6b543a; margin: 0 0 6px; }
+
+/* ---- footer ---- */
+
+footer {
+  border-top: 2px solid #2b2118;
+  padding-top: 8px;
+  text-align: center;
+  font-size: 12px;
+  font-style: italic;
+  color: #6b543a;
+}
