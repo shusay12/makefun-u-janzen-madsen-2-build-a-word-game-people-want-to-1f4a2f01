@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blend Lab — where words weld</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">
+      <h1>BLEND LAB</h1>
+      <p class="tagline">Two words go in. One new word comes out.</p>
+    </div>
+    <div id="hud">
+      <span id="hud-round">ROUND 1 / 10</span>
+      <span id="hud-score">SCORE 0</span>
+      <span id="hud-flasks">FLASKS ●●●</span>
+      <span id="hud-streak">STREAK —</span>
+      <span id="hud-best">BEST 0</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Title + how to play: the rules, the controls and the twist, on screen. -->
+    <section id="screen-title">
+      <h2>Welcome to the Lab</h2>
+      <p class="intro">Every round, the lab hands you <strong>two ingredient words</strong> and four
+      candidate blends. One of them is the <strong>real fusion</strong> — a word born by welding
+      the two together. Pick it before the timer runs out.</p>
+      <div class="rules">
+        <h3>HOW TO PLAY</h3>
+        <ul>
+          <li><strong>Goal:</strong> finish all 10 rounds with at least one flask left.</li>
+          <li><strong>Pick a blend:</strong> click an option, or press <kbd>1</kbd>–<kbd>4</kbd>.</li>
+          <li><strong>Score:</strong> 100 pts per fuse, +10 per streak step, +5 per second left.</li>
+          <li><strong>Flasks:</strong> 3 per game. A wrong pick or a timeout breaks one.</li>
+          <li><strong>Timer:</strong> 15 seconds a round — the bar turns red under 5s.</li>
+        </ul>
+      </div>
+      <div class="twist">
+        <h3>THE TWIST — FUSION, NOT GUESSING</h3>
+        <p>Every answer is a real <strong>portmanteau</strong>: brunch, smog, motel, glamping.
+        The wrong options are not random words — they are plausible near-fusions of the
+        <em>same two ingredients</em>, so each round asks you to judge how words really weld:
+        which half survives, where the seam falls, what sounds right.</p>
+      </div>
+      <button id="start-btn" class="big-btn">START FUSING</button>
+      <p id="title-best" class="best-line">No lab record yet — set the first one.</p>
+      <p class="keys">Enter to start &nbsp;·&nbsp; 1–4 to pick &nbsp;·&nbsp; R to replay</p>
+    </section>
+
+    <!-- A round in progress. -->
+    <section id="screen-play" class="hidden">
+      <div id="timer"><div id="timer-fill"></div><span id="timer-text">15s</span></div>
+      <div id="ingredients">
+        <div class="word-tile" id="word-a">SMOKE</div>
+        <div class="join">+</div>
+        <div class="word-tile" id="word-b">FOG</div>
+        <div class="join">→</div>
+        <div class="word-tile mystery">?</div>
+      </div>
+      <p id="prompt">Pick the real fusion:</p>
+      <div id="options">
+        <button type="button"></button>
+        <button type="button"></button>
+        <button type="button"></button>
+        <button type="button"></button>
+      </div>
+      <p id="fused-line" class="fused-line"></p>
+      <div id="feedback" class="feedback hidden"></div>
+      <p class="keys">Click an option, or press 1–4</p>
+    </section>
+
+    <!-- End of a game. -->
+    <section id="screen-over" class="hidden">
+      <h2 id="over-title">LAB COMPLETE!</h2>
+      <p id="over-newbest" class="newbest hidden">★ NEW BEST SCORE ★</p>
+      <p id="over-sub"></p>
+      <div id="over-score"></div>
+      <p class="score-label">POINTS</p>
+      <p id="over-stats"></p>
+      <button id="again-btn" class="big-btn">FUSE AGAIN</button>
+      <p class="keys">Press Enter or R to play again</p>
+    </section>
+  </main>
+
+  <footer>Blend Lab — an original word game. No install, no network, no account.</footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
